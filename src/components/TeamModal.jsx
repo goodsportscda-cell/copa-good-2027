@@ -20,21 +20,17 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
   const [activeSection, setActiveSection] = useState('roster'); // 'roster' | 'photos'
   const [editingInfo, setEditingInfo] = useState(false);
 
-  // Info form
   const [name, setName] = useState(team?.name || '');
   const [captain, setCaptain] = useState(team?.captain || '');
   const [sponsor, setSponsor] = useState(team?.sponsor || '');
   const [zone, setZone] = useState(team?.zone || 'Zona A');
 
-  // Bulk roster paste
   const [showBulkPaste, setShowBulkPaste] = useState(false);
   const [bulkText, setBulkText] = useState('');
 
-  // New individual roster row
   const [newRowCategory, setNewRowCategory] = useState(CATEGORIES[0]);
   const [newRowPair, setNewRowPair] = useState('');
 
-  // Uploads & lightbox
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [lightboxUrl, setLightboxUrl] = useState(null);
@@ -163,10 +159,10 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
-      <div className="w-full max-w-lg max-h-[92vh] flex flex-col bg-[#0F172A] border border-slate-700/80 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm p-0 sm:p-4">
+      <div className="w-full max-w-lg max-h-[92vh] flex flex-col bg-[#121212] border border-[#262626] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl">
         {/* Top Header */}
-        <div className="p-4 bg-[#1E293B]/60 border-b border-slate-800 flex items-start justify-between gap-3">
+        <div className="p-4 bg-[#1A1A1A] border-b border-[#262626] flex items-start justify-between gap-3">
           <div className="flex items-center gap-3.5">
             <div className="relative">
               <TeamAvatar team={team} size="xl" />
@@ -176,7 +172,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                     type="button"
                     disabled={uploadingLogo}
                     onClick={() => logoInputRef.current?.click()}
-                    className="absolute -bottom-1.5 -right-1.5 p-1.5 rounded-full bg-[#A3E635] text-[#070D19] shadow-lg hover:brightness-110 transition"
+                    className="absolute -bottom-1.5 -right-1.5 p-1.5 rounded-full bg-[#FACC15] text-[#050505] shadow-lg hover:brightness-110 transition"
                     title="Cambiar logo"
                   >
                     {uploadingLogo ? (
@@ -197,16 +193,16 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
             </div>
 
             <div>
-              <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30 mb-1">
+              <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/35 mb-1">
                 {team.zone}
               </span>
               <h3 className="text-lg font-black text-white leading-tight">{team.name}</h3>
-              <p className="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
-                <UserCheck className="w-3.5 h-3.5 text-[#A3E635]" />
+              <p className="text-xs text-neutral-300 flex items-center gap-1 mt-0.5">
+                <UserCheck className="w-3.5 h-3.5 text-[#EF4444]" />
                 Cap: <span className="font-semibold">{team.captain || 'Sin definir'}</span>
               </p>
               {team.sponsor && (
-                <p className="text-[11px] text-[#FBBF24] flex items-center gap-1 mt-0.5 font-semibold">
+                <p className="text-[11px] text-[#FACC15] flex items-center gap-1 mt-0.5 font-semibold">
                   <Award className="w-3.5 h-3.5" />
                   {team.sponsor}
                 </p>
@@ -216,7 +212,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-slate-800/80 text-slate-400 hover:text-white transition"
+            className="p-2 rounded-xl bg-[#121212] text-neutral-400 hover:text-white border border-[#262626] transition"
             aria-label="Cerrar"
           >
             <X className="w-5 h-5" />
@@ -225,12 +221,12 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
 
         {/* Organizer Edit Info Bar */}
         {isOrganizer && (
-          <div className="px-4 py-2 bg-[#070D19]/70 border-b border-slate-800 flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#A3E635]">Modo Organizador</span>
+          <div className="px-4 py-2 bg-[#0A0A0A] border-b border-[#262626] flex items-center justify-between">
+            <span className="text-[11px] font-bold text-[#EF4444]">Modo Organizador</span>
             <button
               type="button"
               onClick={() => setEditingInfo(!editingInfo)}
-              className="text-xs font-bold text-slate-200 underline decoration-[#A3E635]"
+              className="text-xs font-bold text-neutral-200 underline decoration-[#FACC15]"
             >
               {editingInfo ? 'Cerrar edición' : 'Editar nombre / capitán / sponsor'}
             </button>
@@ -241,28 +237,28 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
         {isOrganizer && editingInfo && (
           <form
             onSubmit={handleSaveBasicInfo}
-            className="p-4 bg-[#070D19] border-b border-slate-800 space-y-2.5"
+            className="p-4 bg-[#0A0A0A] border-b border-[#262626] space-y-2.5"
           >
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">
+                <label className="block text-[10px] font-bold uppercase text-neutral-400 mb-1">
                   Nombre del Equipo
                 </label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#121212] border border-[#262626] rounded-xl px-3 py-2 text-xs text-white"
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">
+                <label className="block text-[10px] font-bold uppercase text-neutral-400 mb-1">
                   Zona
                 </label>
                 <select
                   value={zone}
                   onChange={(e) => setZone(e.target.value)}
-                  className="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#121212] border border-[#262626] rounded-xl px-3 py-2 text-xs text-white"
                 >
                   {ZONES.map((z) => (
                     <option key={z} value={z}>
@@ -274,31 +270,31 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">
+                <label className="block text-[10px] font-bold uppercase text-neutral-400 mb-1">
                   Capitán
                 </label>
                 <input
                   type="text"
                   value={captain}
                   onChange={(e) => setCaptain(e.target.value)}
-                  className="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#121212] border border-[#262626] rounded-xl px-3 py-2 text-xs text-white"
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">
+                <label className="block text-[10px] font-bold uppercase text-neutral-400 mb-1">
                   Sponsor
                 </label>
                 <input
                   type="text"
                   value={sponsor}
                   onChange={(e) => setSponsor(e.target.value)}
-                  className="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#121212] border border-[#262626] rounded-xl px-3 py-2 text-xs text-white"
                 />
               </div>
             </div>
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-[#A3E635] text-[#070D19] font-extrabold text-xs flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-xl bg-[#FACC15] text-[#050505] font-extrabold text-xs flex items-center justify-center gap-1.5"
             >
               <Check className="w-4 h-4" /> Guardar Datos del Equipo
             </button>
@@ -306,13 +302,13 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
         )}
 
         {/* Section Tabs */}
-        <div className="grid grid-cols-2 p-2 gap-2 bg-[#070D19]/50 border-b border-slate-800">
+        <div className="grid grid-cols-2 p-2 gap-2 bg-[#0A0A0A] border-b border-[#262626]">
           <button
             onClick={() => setActiveSection('roster')}
             className={`py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition ${
               activeSection === 'roster'
-                ? 'bg-[#1E293B] text-[#A3E635] border border-[#A3E635]/30'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#1A1A1A] text-[#EF4444] border border-[#EF4444]/40'
+                : 'text-neutral-400 hover:text-neutral-200'
             }`}
           >
             <Users className="w-4 h-4" />
@@ -322,8 +318,8 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
             onClick={() => setActiveSection('photos')}
             className={`py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition ${
               activeSection === 'photos'
-                ? 'bg-[#1E293B] text-[#FBBF24] border border-[#FBBF24]/30'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#1A1A1A] text-[#FACC15] border border-[#FACC15]/40'
+                : 'text-neutral-400 hover:text-neutral-200'
             }`}
           >
             <Camera className="w-4 h-4" />
@@ -336,7 +332,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
           {activeSection === 'roster' ? (
             <>
               {isOrganizer && (
-                <div className="space-y-2 pb-2 border-b border-slate-800">
+                <div className="space-y-2 pb-2 border-b border-[#262626]">
                   <div className="flex gap-2">
                     <button
                       type="button"
@@ -350,7 +346,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                           );
                         }
                       }}
-                      className="flex-1 py-2 px-3 rounded-xl bg-[#1E293B] hover:bg-slate-700 text-xs font-bold text-[#A3E635] border border-slate-700 flex items-center justify-center gap-1.5"
+                      className="flex-1 py-2 px-3 rounded-xl bg-[#1A1A1A] hover:bg-neutral-800 text-xs font-bold text-[#FACC15] border border-[#262626] flex items-center justify-center gap-1.5"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       {showBulkPaste ? 'Ocultar pegado en bloque' : 'Pegar Lista Completa'}
@@ -358,21 +354,21 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                   </div>
 
                   {showBulkPaste && (
-                    <div className="bg-[#070D19] border border-slate-700 rounded-2xl p-3 space-y-2">
-                      <p className="text-[11px] text-slate-400">
-                        Formato por línea: <code className="text-[#A3E635]">Categoría: Jugador 1 - Jugador 2</code>
+                    <div className="bg-[#0A0A0A] border border-[#262626] rounded-2xl p-3 space-y-2">
+                      <p className="text-[11px] text-neutral-400">
+                        Formato por línea: <code className="text-[#FACC15]">Categoría: Jugador 1 - Jugador 2</code>
                       </p>
                       <textarea
                         rows={6}
                         value={bulkText}
                         onChange={(e) => setBulkText(e.target.value)}
                         placeholder="5ta Caballeros: Juan Pérez - Lucas Gómez"
-                        className="w-full bg-[#0F172A] border border-slate-700 rounded-xl p-2.5 text-xs text-white outline-none focus:border-[#A3E635]"
+                        className="w-full bg-[#121212] border border-[#262626] rounded-xl p-2.5 text-xs text-white outline-none focus:border-[#FACC15]"
                       />
                       <button
                         type="button"
                         onClick={handleBulkParse}
-                        className="w-full py-2 rounded-xl bg-[#A3E635] text-[#070D19] font-extrabold text-xs"
+                        className="w-full py-2 rounded-xl bg-[#FACC15] text-[#050505] font-extrabold text-xs"
                       >
                         Aplicar Lista de Buena Fe
                       </button>
@@ -384,7 +380,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                     <select
                       value={newRowCategory}
                       onChange={(e) => setNewRowCategory(e.target.value)}
-                      className="bg-[#070D19] border border-slate-700 rounded-xl px-2 py-2 text-[11px] text-white max-w-[135px]"
+                      className="bg-[#0A0A0A] border border-[#262626] rounded-xl px-2 py-2 text-[11px] text-white max-w-[135px]"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -397,11 +393,11 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                       value={newRowPair}
                       onChange={(e) => setNewRowPair(e.target.value)}
                       placeholder="Jugador 1 - Jugador 2"
-                      className="flex-1 bg-[#070D19] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white outline-none focus:border-[#A3E635]"
+                      className="flex-1 bg-[#0A0A0A] border border-[#262626] rounded-xl px-2.5 py-2 text-xs text-white outline-none focus:border-[#FACC15]"
                     />
                     <button
                       type="submit"
-                      className="px-3 rounded-xl bg-[#A3E635] text-[#070D19] font-black"
+                      className="px-3 rounded-xl bg-[#FACC15] text-[#050505] font-black"
                       title="Agregar fila"
                     >
                       <Plus className="w-4 h-4" />
@@ -411,7 +407,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
               )}
 
               {(team.roster || []).length === 0 ? (
-                <p className="text-center text-xs text-slate-500 py-8">
+                <p className="text-center text-xs text-neutral-500 py-8">
                   Lista de Buena Fe aún no cargada.
                 </p>
               ) : (
@@ -419,10 +415,10 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                   {(team.roster || []).map((row, idx) => (
                     <div
                       key={`${row.category}-${idx}`}
-                      className="bg-[#1E293B]/50 border border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2"
+                      className="bg-[#1A1A1A] border border-[#262626] rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2"
                     >
                       <div className="flex-1 min-w-0">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-[#A3E635]">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#EF4444]">
                           {row.category}
                         </span>
                         {isOrganizer ? (
@@ -430,10 +426,10 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                             type="text"
                             value={row.pair}
                             onChange={(e) => handleUpdateRosterPair(idx, e.target.value)}
-                            className="mt-0.5 w-full bg-[#070D19] border border-slate-700/80 rounded-lg px-2 py-1 text-xs text-white outline-none focus:border-[#A3E635]"
+                            className="mt-0.5 w-full bg-[#0A0A0A] border border-[#262626] rounded-lg px-2 py-1 text-xs text-white outline-none focus:border-[#FACC15]"
                           />
                         ) : (
-                          <p className="text-xs font-semibold text-slate-100 mt-0.5 break-words">
+                          <p className="text-xs font-semibold text-neutral-100 mt-0.5 break-words">
                             {row.pair}
                           </p>
                         )}
@@ -442,7 +438,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                         <button
                           type="button"
                           onClick={() => handleDeleteRosterRow(idx)}
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                          className="p-1.5 rounded-lg text-neutral-500 hover:text-[#EF4444] hover:bg-[#EF4444]/10 transition"
                           title="Eliminar fila"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -462,11 +458,11 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                     type="button"
                     disabled={uploadingPhoto}
                     onClick={() => photoInputRef.current?.click()}
-                    className="w-full py-2.5 px-4 rounded-2xl border border-dashed border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#FBBF24] text-xs font-extrabold flex items-center justify-center gap-2 hover:bg-[#FBBF24]/15 transition"
+                    className="w-full py-2.5 px-4 rounded-2xl border border-dashed border-[#FACC15]/55 bg-[#FACC15]/10 text-[#FACC15] text-xs font-extrabold flex items-center justify-center gap-2 hover:bg-[#FACC15]/15 transition"
                   >
                     {uploadingPhoto ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin" /> Comprimiendo y subiendo...
+                        <Loader2 className="w-4 h-4 animate-spin" /> Comprimiendo y guardando...
                       </>
                     ) : (
                       <>
@@ -486,7 +482,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
               )}
 
               {(team.photos || []).length === 0 ? (
-                <div className="text-center py-10 text-slate-500 text-xs">
+                <div className="text-center py-10 text-neutral-500 text-xs">
                   <Camera className="w-8 h-8 mx-auto mb-2 opacity-40" />
                   Todavía no hay fotos cargadas para este equipo.
                 </div>
@@ -495,7 +491,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                   {(team.photos || []).map((photo) => (
                     <div
                       key={photo.id}
-                      className="relative group rounded-2xl overflow-hidden border border-slate-800 bg-[#070D19] aspect-square"
+                      className="relative group rounded-2xl overflow-hidden border border-[#262626] bg-[#0A0A0A] aspect-square"
                     >
                       <img
                         src={photo.url}
@@ -507,7 +503,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
                         <button
                           type="button"
                           onClick={() => handleDeletePhoto(photo.id)}
-                          className="absolute top-2 right-2 p-1.5 rounded-full bg-black/70 text-rose-400 hover:bg-rose-600 hover:text-white transition"
+                          className="absolute top-2 right-2 p-1.5 rounded-full bg-black/75 text-[#EF4444] hover:bg-[#EF4444] hover:text-white transition"
                           title="Eliminar foto"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -530,7 +526,7 @@ export default function TeamModal({ team, isOrganizer, onClose, onSaveTeam }) {
         >
           <button
             onClick={() => setLightboxUrl(null)}
-            className="absolute top-4 right-4 p-2 rounded-full bg-slate-800 text-white"
+            className="absolute top-4 right-4 p-2 rounded-full bg-[#1A1A1A] text-white"
           >
             <X className="w-6 h-6" />
           </button>

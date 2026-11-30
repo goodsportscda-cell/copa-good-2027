@@ -64,25 +64,25 @@ export default function OrganizerPinModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-      <div className="w-full max-w-md bg-[#0F172A] border border-slate-700/80 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-in fade-in slide-in-from-bottom-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+      <div className="w-full max-w-md bg-[#121212] border border-[#262626] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
-            <div className={`p-2 rounded-xl ${isOrganizer ? 'bg-[#A3E635]/15 text-[#A3E635]' : 'bg-[#FBBF24]/15 text-[#FBBF24]'}`}>
+            <div className={`p-2 rounded-xl ${isOrganizer ? 'bg-[#EF4444]/15 text-[#EF4444]' : 'bg-[#FACC15]/15 text-[#FACC15]'}`}>
               {isOrganizer ? <Unlock className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
             </div>
             <div>
               <h3 className="text-base font-bold text-white">
                 {isOrganizer ? 'Panel Organizador' : 'Acceso Organizador'}
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-neutral-400">
                 {isOrganizer ? 'Edición en vivo habilitada' : 'Ingresá el PIN para editar el torneo'}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-slate-800/80 text-slate-400 hover:text-white transition"
+            className="p-2 rounded-xl bg-[#1A1A1A] text-neutral-400 hover:text-white transition"
             aria-label="Cerrar"
           >
             <X className="w-5 h-5" />
@@ -92,7 +92,7 @@ export default function OrganizerPinModal({
         {!isOrganizer ? (
           <form onSubmit={handlePinSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">
                 PIN Numérico
               </label>
               <input
@@ -106,18 +106,18 @@ export default function OrganizerPinModal({
                   setError('');
                 }}
                 placeholder="••••"
-                className="w-full text-center text-2xl tracking-[0.5em] font-black bg-[#070D19] border border-slate-700 focus:border-[#A3E635] rounded-2xl py-3.5 px-4 text-white outline-none transition"
+                className="w-full text-center text-2xl tracking-[0.5em] font-black bg-[#0A0A0A] border border-[#262626] focus:border-[#EF4444] rounded-2xl py-3.5 px-4 text-white outline-none transition"
               />
             </div>
             {error && (
-              <p className="text-xs text-rose-400 flex items-center gap-1.5 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2">
+              <p className="text-xs text-[#EF4444] flex items-center gap-1.5 bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-xl px-3 py-2">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 {error}
               </p>
             )}
             <button
               type="submit"
-              className="w-full py-3.5 rounded-2xl bg-[#A3E635] text-[#070D19] font-extrabold text-sm hover:brightness-110 active:scale-[0.99] transition"
+              className="w-full py-3.5 rounded-2xl bg-[#FACC15] text-[#050505] font-extrabold text-sm hover:brightness-110 active:scale-[0.99] transition"
             >
               Desbloquear Modo Organizador
             </button>
@@ -127,16 +127,16 @@ export default function OrganizerPinModal({
             <div
               className={`rounded-2xl p-3 border text-xs flex items-start gap-2.5 ${
                 isFirebaseConfigured
-                  ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'
-                  : 'bg-amber-500/10 border-amber-500/25 text-amber-200'
+                  ? 'bg-[#EF4444]/10 border-[#EF4444]/30 text-neutral-200'
+                  : 'bg-[#FACC15]/10 border-[#FACC15]/30 text-[#FACC15]'
               }`}
             >
-              <Database className="w-4 h-4 shrink-0 mt-0.5" />
+              <Database className="w-4 h-4 shrink-0 mt-0.5 text-[#EF4444]" />
               <div>
-                <p className="font-bold">
+                <p className="font-bold text-white">
                   {isFirebaseConfigured ? 'Firebase Conectado (Tiempo Real)' : 'Modo Local / Demo Activo'}
                 </p>
-                <p className="opacity-85 mt-0.5">
+                <p className="text-neutral-400 mt-0.5">
                   {isFirebaseConfigured
                     ? 'Todos los cambios se sincronizan al instante con los espectadores.'
                     : 'Pegá tus credenciales en src/firebase.js para sincronizar en la nube.'}
@@ -145,14 +145,14 @@ export default function OrganizerPinModal({
             </div>
 
             {statusMsg && (
-              <p className="text-xs text-[#A3E635] flex items-center gap-1.5 bg-[#A3E635]/10 border border-[#A3E635]/20 rounded-xl px-3 py-2">
+              <p className="text-xs text-[#FACC15] flex items-center gap-1.5 bg-[#FACC15]/10 border border-[#FACC15]/25 rounded-xl px-3 py-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 {statusMsg}
               </p>
             )}
 
             {error && (
-              <p className="text-xs text-rose-400 flex items-center gap-1.5 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2">
+              <p className="text-xs text-[#EF4444] flex items-center gap-1.5 bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-xl px-3 py-2">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 {error}
               </p>
@@ -162,18 +162,18 @@ export default function OrganizerPinModal({
               <button
                 type="button"
                 onClick={handleExportJson}
-                className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-[#1E293B] hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 transition"
+                className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-[#1A1A1A] hover:bg-neutral-800 text-white text-xs font-bold border border-[#262626] transition"
               >
-                <Download className="w-4 h-4 text-[#A3E635]" />
+                <Download className="w-4 h-4 text-[#FACC15]" />
                 Exportar JSON
               </button>
 
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-[#1E293B] hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 transition"
+                className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-[#1A1A1A] hover:bg-neutral-800 text-white text-xs font-bold border border-[#262626] transition"
               >
-                <Upload className="w-4 h-4 text-[#FBBF24]" />
+                <Upload className="w-4 h-4 text-[#EF4444]" />
                 Importar JSON
               </button>
               <input
@@ -197,7 +197,7 @@ export default function OrganizerPinModal({
                   setStatusMsg('Base de datos limpiada y reiniciada en Firestore.');
                 }
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30 transition"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-[#FACC15]/10 hover:bg-[#FACC15]/20 text-[#FACC15] text-xs font-bold border border-[#FACC15]/30 transition"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Limpiar / Vaciar Datos en Firestore
@@ -209,7 +209,7 @@ export default function OrganizerPinModal({
                 onLogout();
                 onClose();
               }}
-              className="w-full py-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-xs border border-rose-500/30 transition"
+              className="w-full py-3 rounded-2xl bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#EF4444] font-bold text-xs border border-[#EF4444]/35 transition"
             >
               Salir del Modo Organizador
             </button>

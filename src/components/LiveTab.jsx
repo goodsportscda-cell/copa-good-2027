@@ -19,7 +19,6 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
   const [expandedSeriesId, setExpandedSeriesId] = useState(series[0]?.id || null);
   const [showNewSeriesForm, setShowNewSeriesForm] = useState(false);
 
-  // New series form state
   const [newZone, setNewZone] = useState('Zona A');
   const [newIsPlayoff, setNewIsPlayoff] = useState(false);
   const [newDayLabel, setNewDayLabel] = useState('Sábado 16/01 · 18:30 hs');
@@ -111,9 +110,9 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
               className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold tracking-wide transition flex items-center gap-1.5 border ${
                 active
                   ? isStandings
-                    ? 'bg-[#FBBF24] text-[#070D19] border-[#FBBF24] shadow-lg shadow-[#FBBF24]/20'
-                    : 'bg-[#A3E635] text-[#070D19] border-[#A3E635] shadow-lg shadow-[#A3E635]/20'
-                  : 'bg-[#0F172A] text-slate-300 border-slate-800 hover:border-slate-700'
+                    ? 'bg-[#FACC15] text-[#050505] border-[#FACC15] shadow-lg shadow-[#FACC15]/20'
+                    : 'bg-[#EF4444] text-white border-[#EF4444] shadow-lg shadow-[#EF4444]/25'
+                  : 'bg-[#121212] text-neutral-300 border-[#262626] hover:border-neutral-600'
               }`}
             >
               {isStandings && <Trophy className="w-3.5 h-3.5" />}
@@ -131,16 +130,16 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
             return (
               <div
                 key={zone}
-                className="bg-[#0F172A] border border-slate-800/90 rounded-2xl overflow-hidden shadow-lg"
+                className="bg-[#121212] border border-[#262626] rounded-2xl overflow-hidden shadow-lg"
               >
-                <div className="px-4 py-3 bg-[#1E293B]/60 border-b border-slate-800 flex items-center justify-between">
+                <div className="px-4 py-3 bg-[#1A1A1A] border-b border-[#262626] flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#A3E635]" />
+                    <span className="w-2 h-2 rounded-full bg-[#EF4444]" />
                     <h3 className="text-sm font-black uppercase tracking-wider text-white">
                       {zone}
                     </h3>
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-400">
+                  <span className="text-[11px] font-semibold text-neutral-400">
                     2 pts por serie ganada
                   </span>
                 </div>
@@ -148,7 +147,7 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800/80">
+                      <tr className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 border-b border-[#262626]">
                         <th className="py-2.5 pl-3 pr-1 w-7">#</th>
                         <th className="py-2.5 px-2">Equipo</th>
                         <th className="py-2.5 px-1.5 text-center">PJ</th>
@@ -157,25 +156,25 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                         <th className="py-2.5 px-1.5 text-center">CF</th>
                         <th className="py-2.5 px-1.5 text-center">CC</th>
                         <th className="py-2.5 px-1.5 text-center">Dif</th>
-                        <th className="py-2.5 pl-1.5 pr-3 text-right text-[#A3E635]">Pts</th>
+                        <th className="py-2.5 pl-1.5 pr-3 text-right text-[#FACC15]">Pts</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60 text-xs">
+                    <tbody className="divide-y divide-[#262626]/70 text-xs">
                       {rows.map((row, idx) => {
                         const isTopTwo = idx < 2;
                         return (
                           <tr
                             key={row.team.id}
-                            className={isTopTwo ? 'bg-[#A3E635]/[0.04]' : ''}
+                            className={isTopTwo ? 'bg-[#FACC15]/[0.04]' : ''}
                           >
-                            <td className="py-2.5 pl-3 pr-1 font-black text-slate-400">
+                            <td className="py-2.5 pl-3 pr-1 font-black text-neutral-400">
                               <span
                                 className={`inline-flex items-center justify-center w-5 h-5 rounded-md text-[11px] ${
                                   idx === 0
-                                    ? 'bg-[#FBBF24]/20 text-[#FBBF24]'
+                                    ? 'bg-[#FACC15]/20 text-[#FACC15]'
                                     : idx === 1
-                                    ? 'bg-[#A3E635]/20 text-[#A3E635]'
-                                    : 'text-slate-500'
+                                    ? 'bg-[#EF4444]/20 text-[#EF4444]'
+                                    : 'text-neutral-500'
                                 }`}
                               >
                                 {idx + 1}
@@ -184,20 +183,20 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                             <td className="py-2.5 px-2">
                               <div className="flex items-center gap-2 min-w-[130px]">
                                 <TeamAvatar team={row.team} size="sm" />
-                                <span className="font-bold text-slate-100 truncate max-w-[130px]">
+                                <span className="font-bold text-neutral-100 truncate max-w-[130px]">
                                   {row.team.name}
                                 </span>
                               </div>
                             </td>
-                            <td className="py-2.5 px-1.5 text-center text-slate-300 font-medium">{row.pj}</td>
-                            <td className="py-2.5 px-1.5 text-center text-emerald-400 font-semibold">{row.pg}</td>
-                            <td className="py-2.5 px-1.5 text-center text-rose-400 font-medium">{row.pp}</td>
-                            <td className="py-2.5 px-1.5 text-center text-slate-300">{row.cf}</td>
-                            <td className="py-2.5 px-1.5 text-center text-slate-400">{row.cc}</td>
-                            <td className="py-2.5 px-1.5 text-center font-semibold text-slate-200">
+                            <td className="py-2.5 px-1.5 text-center text-neutral-300 font-medium">{row.pj}</td>
+                            <td className="py-2.5 px-1.5 text-center text-[#FACC15] font-semibold">{row.pg}</td>
+                            <td className="py-2.5 px-1.5 text-center text-[#EF4444] font-medium">{row.pp}</td>
+                            <td className="py-2.5 px-1.5 text-center text-neutral-300">{row.cf}</td>
+                            <td className="py-2.5 px-1.5 text-center text-neutral-400">{row.cc}</td>
+                            <td className="py-2.5 px-1.5 text-center font-semibold text-neutral-200">
                               {row.dif > 0 ? `+${row.dif}` : row.dif}
                             </td>
-                            <td className="py-2.5 pl-1.5 pr-3 text-right font-black text-sm text-[#A3E635]">
+                            <td className="py-2.5 pl-1.5 pr-3 text-right font-black text-sm text-[#FACC15]">
                               {row.pts}
                             </td>
                           </tr>
@@ -218,7 +217,7 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
               {!showNewSeriesForm ? (
                 <button
                   onClick={() => setShowNewSeriesForm(true)}
-                  className="w-full py-2.5 px-4 rounded-2xl border border-dashed border-[#A3E635]/50 bg-[#A3E635]/10 text-[#A3E635] text-xs font-extrabold flex items-center justify-center gap-2 hover:bg-[#A3E635]/15 transition"
+                  className="w-full py-2.5 px-4 rounded-2xl border border-dashed border-[#EF4444]/55 bg-[#EF4444]/10 text-[#EF4444] text-xs font-extrabold flex items-center justify-center gap-2 hover:bg-[#EF4444]/15 transition"
                 >
                   <Plus className="w-4 h-4" />
                   Agregar Cruce en {selectedView}
@@ -226,29 +225,29 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
               ) : (
                 <form
                   onSubmit={handleCreateSeries}
-                  className="bg-[#0F172A] border border-[#A3E635]/40 rounded-2xl p-4 space-y-3"
+                  className="bg-[#121212] border border-[#EF4444]/45 rounded-2xl p-4 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-black uppercase tracking-wider text-[#A3E635]">
+                    <h4 className="text-xs font-black uppercase tracking-wider text-[#EF4444]">
                       Nuevo Cruce · {selectedView}
                     </h4>
                     <button
                       type="button"
                       onClick={() => setShowNewSeriesForm(false)}
-                      className="text-xs text-slate-400 hover:text-white"
+                      className="text-xs text-neutral-400 hover:text-white"
                     >
                       Cancelar
                     </button>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">
+                      <label className="block text-[10px] uppercase font-bold text-neutral-400 mb-1">
                         Equipo A
                       </label>
                       <select
                         value={newTeamAId}
                         onChange={(e) => setNewTeamAId(e.target.value)}
-                        className="w-full bg-[#070D19] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white"
+                        className="w-full bg-[#0A0A0A] border border-[#262626] rounded-xl px-2.5 py-2 text-xs text-white"
                       >
                         {teams.map((t) => (
                           <option key={t.id} value={t.id}>
@@ -258,13 +257,13 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">
+                      <label className="block text-[10px] uppercase font-bold text-neutral-400 mb-1">
                         Equipo B
                       </label>
                       <select
                         value={newTeamBId}
                         onChange={(e) => setNewTeamBId(e.target.value)}
-                        className="w-full bg-[#070D19] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white"
+                        className="w-full bg-[#0A0A0A] border border-[#262626] rounded-xl px-2.5 py-2 text-xs text-white"
                       >
                         {teams.map((t) => (
                           <option key={t.id} value={t.id}>
@@ -276,7 +275,7 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">
+                      <label className="block text-[10px] uppercase font-bold text-neutral-400 mb-1">
                         Zona / Instancia
                       </label>
                       <select
@@ -289,7 +288,7 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                             setNewZone(e.target.value);
                           }
                         }}
-                        className="w-full bg-[#070D19] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white"
+                        className="w-full bg-[#0A0A0A] border border-[#262626] rounded-xl px-2.5 py-2 text-xs text-white"
                       >
                         {ZONES.map((z) => (
                           <option key={z} value={z}>
@@ -300,20 +299,20 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">
+                      <label className="block text-[10px] uppercase font-bold text-neutral-400 mb-1">
                         Día y Hora
                       </label>
                       <input
                         type="text"
                         value={newDayLabel}
                         onChange={(e) => setNewDayLabel(e.target.value)}
-                        className="w-full bg-[#070D19] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white"
+                        className="w-full bg-[#0A0A0A] border border-[#262626] rounded-xl px-2.5 py-2 text-xs text-white"
                       />
                     </div>
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-2.5 rounded-xl bg-[#A3E635] text-[#070D19] font-extrabold text-xs"
+                    className="w-full py-2.5 rounded-xl bg-[#FACC15] text-[#050505] font-extrabold text-xs"
                   >
                     Crear Cruce (9 Categorías)
                   </button>
@@ -323,12 +322,12 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
           )}
 
           {filteredSeries.length === 0 ? (
-            <div className="bg-[#0F172A] border border-slate-800 rounded-2xl p-8 text-center">
-              <Flame className="w-8 h-8 text-slate-600 mx-auto mb-2" />
-              <p className="text-sm font-bold text-slate-300">
+            <div className="bg-[#121212] border border-[#262626] rounded-2xl p-8 text-center">
+              <Flame className="w-8 h-8 text-neutral-600 mx-auto mb-2" />
+              <p className="text-sm font-bold text-neutral-300">
                 Todavía no hay cruces cargados para {selectedView}
               </p>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-neutral-500 mt-1">
                 {isOrganizer
                   ? 'Usá el botón superior para agregar un cruce.'
                   : 'El organizador publicará los cruces próximamente.'}
@@ -346,18 +345,18 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
               return (
                 <div
                   key={s.id}
-                  className={`bg-[#0F172A] rounded-3xl border transition overflow-hidden shadow-xl ${
-                    isDefined ? 'border-[#FBBF24]/50' : 'border-slate-800/90'
+                  className={`bg-[#121212] rounded-3xl border transition overflow-hidden shadow-xl ${
+                    isDefined ? 'border-[#FACC15]/60' : 'border-[#262626]'
                   }`}
                 >
                   {/* Series Header Card */}
                   <div className="p-4">
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#1E293B] text-[#A3E635] border border-[#A3E635]/25">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#1A1A1A] text-[#EF4444] border border-[#EF4444]/35">
                           {s.isPlayoff ? 'Playoffs' : s.zone}
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 flex items-center gap-1">
+                        <span className="text-[11px] font-medium text-neutral-400 flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           {s.dayLabel}
                         </span>
@@ -365,7 +364,7 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
 
                       <div className="flex items-center gap-1.5">
                         {isDefined && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#FBBF24]/20 text-[#FBBF24] border border-[#FBBF24]/40 flex items-center gap-1">
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#FACC15]/20 text-[#FACC15] border border-[#FACC15]/45 flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" />
                             SERIE DEFINIDA
                           </span>
@@ -373,7 +372,7 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                         {isOrganizer && (
                           <button
                             onClick={() => handleDeleteSeries(s.id)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                            className="p-1.5 rounded-lg text-neutral-500 hover:text-[#EF4444] hover:bg-[#EF4444]/10 transition"
                             title="Eliminar cruce"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -392,24 +391,24 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                       </div>
 
                       <div className="flex flex-col items-center px-2">
-                        <div className="flex items-center gap-2 bg-[#070D19] border border-slate-800 rounded-2xl px-4 py-2 shadow-inner">
+                        <div className="flex items-center gap-2 bg-[#0A0A0A] border border-[#262626] rounded-2xl px-4 py-2 shadow-inner">
                           <span
                             className={`text-3xl sm:text-4xl font-black tabular-nums ${
-                              scoreA >= 5 ? 'text-[#A3E635]' : 'text-white'
+                              scoreA >= 5 ? 'text-[#FACC15]' : 'text-white'
                             }`}
                           >
                             {scoreA}
                           </span>
-                          <span className="text-slate-600 font-black text-xl">-</span>
+                          <span className="text-neutral-600 font-black text-xl">-</span>
                           <span
                             className={`text-3xl sm:text-4xl font-black tabular-nums ${
-                              scoreB >= 5 ? 'text-[#A3E635]' : 'text-white'
+                              scoreB >= 5 ? 'text-[#FACC15]' : 'text-white'
                             }`}
                           >
                             {scoreB}
                           </span>
                         </div>
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-1.5">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500 mt-1.5">
                           Meta: 5 pts
                         </span>
                       </div>
@@ -424,18 +423,18 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
 
                     {/* Dual Progress Bar to 5 Points */}
                     <div className="mt-4 grid grid-cols-2 gap-2 items-center">
-                      <div className="h-2 bg-[#070D19] rounded-full overflow-hidden flex justify-end border border-slate-800/80">
+                      <div className="h-2 bg-[#0A0A0A] rounded-full overflow-hidden flex justify-end border border-[#262626]">
                         <div
                           className={`h-full transition-all duration-300 ${
-                            scoreA >= 5 ? 'bg-[#FBBF24]' : 'bg-[#A3E635]'
+                            scoreA >= 5 ? 'bg-[#FACC15]' : 'bg-[#EF4444]'
                           }`}
                           style={{ width: `${pctA}%` }}
                         />
                       </div>
-                      <div className="h-2 bg-[#070D19] rounded-full overflow-hidden flex justify-start border border-slate-800/80">
+                      <div className="h-2 bg-[#0A0A0A] rounded-full overflow-hidden flex justify-start border border-[#262626]">
                         <div
                           className={`h-full transition-all duration-300 ${
-                            scoreB >= 5 ? 'bg-[#FBBF24]' : 'bg-[#A3E635]'
+                            scoreB >= 5 ? 'bg-[#FACC15]' : 'bg-[#EF4444]'
                           }`}
                           style={{ width: `${pctB}%` }}
                         />
@@ -444,16 +443,16 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
 
                     <button
                       onClick={() => setExpandedSeriesId(isExpanded ? null : s.id)}
-                      className="mt-3 w-full py-2 rounded-xl bg-[#1E293B]/70 hover:bg-[#1E293B] text-xs font-bold text-slate-200 flex items-center justify-center gap-1.5 transition"
+                      className="mt-3 w-full py-2 rounded-xl bg-[#1A1A1A] hover:bg-neutral-800 border border-[#262626] text-xs font-bold text-neutral-200 flex items-center justify-center gap-1.5 transition"
                     >
                       {isExpanded ? (
                         <>
-                          Ocultar las 9 categorías <ChevronUp className="w-4 h-4 text-[#A3E635]" />
+                          Ocultar las 9 categorías <ChevronUp className="w-4 h-4 text-[#FACC15]" />
                         </>
                       ) : (
                         <>
                           Ver las 9 categorías ({scoreA + scoreB}/9 jugados){' '}
-                          <ChevronDown className="w-4 h-4 text-[#A3E635]" />
+                          <ChevronDown className="w-4 h-4 text-[#FACC15]" />
                         </>
                       )}
                     </button>
@@ -461,28 +460,28 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
 
                   {/* 9 Matches List */}
                   {isExpanded && (
-                    <div className="border-t border-slate-800/90 bg-[#070D19]/50 p-3 space-y-2.5">
+                    <div className="border-t border-[#262626] bg-[#0A0A0A]/80 p-3 space-y-2.5">
                       {s.matches.map((match) => (
                         <div
                           key={match.id}
                           className={`rounded-2xl p-3 border transition ${
                             match.winner
-                              ? 'bg-[#0F172A] border-slate-700/80'
-                              : 'bg-[#0F172A]/70 border-slate-800/70'
+                              ? 'bg-[#121212] border-neutral-700'
+                              : 'bg-[#121212]/80 border-[#262626]'
                           }`}
                         >
                           {/* Top Metadata Row */}
                           <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="text-xs font-black text-[#A3E635]">
+                            <span className="text-xs font-black text-[#EF4444]">
                               {match.category}
                             </span>
-                            <div className="flex items-center gap-2 text-[10px] font-semibold text-slate-400">
+                            <div className="flex items-center gap-2 text-[10px] font-semibold text-neutral-400">
                               <span>{match.turno}</span>
                               <span>·</span>
                               <span>{match.time} hs</span>
                               <span>·</span>
-                              <span className="inline-flex items-center gap-0.5 text-slate-300">
-                                <MapPin className="w-3 h-3 text-[#FBBF24]" />
+                              <span className="inline-flex items-center gap-0.5 text-neutral-300">
+                                <MapPin className="w-3 h-3 text-[#FACC15]" />
                                 {match.court}
                               </span>
                             </div>
@@ -493,8 +492,8 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                             <div
                               className={`p-2 rounded-xl border ${
                                 match.winner === 'A'
-                                  ? 'bg-[#A3E635]/10 border-[#A3E635]/40 text-white font-bold'
-                                  : 'bg-[#1E293B]/40 border-slate-800 text-slate-300'
+                                  ? 'bg-[#EF4444]/15 border-[#EF4444]/50 text-white font-bold'
+                                  : 'bg-[#1A1A1A] border-[#262626] text-neutral-300'
                               }`}
                             >
                               <p className="leading-snug break-words">{match.pairA}</p>
@@ -502,11 +501,11 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
 
                             <div className="text-center px-1 min-w-[68px]">
                               {match.sets ? (
-                                <span className="inline-block px-2 py-1 rounded-lg bg-[#1E293B] text-[11px] font-black text-[#FBBF24] tracking-tight">
+                                <span className="inline-block px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#262626] text-[11px] font-black text-[#FACC15] tracking-tight">
                                   {match.sets}
                                 </span>
                               ) : (
-                                <span className="text-[10px] font-bold uppercase text-slate-500">
+                                <span className="text-[10px] font-bold uppercase text-neutral-500">
                                   VS
                                 </span>
                               )}
@@ -515,8 +514,8 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                             <div
                               className={`p-2 rounded-xl border text-right ${
                                 match.winner === 'B'
-                                  ? 'bg-[#A3E635]/10 border-[#A3E635]/40 text-white font-bold'
-                                  : 'bg-[#1E293B]/40 border-slate-800 text-slate-300'
+                                  ? 'bg-[#FACC15]/15 border-[#FACC15]/50 text-white font-bold'
+                                  : 'bg-[#1A1A1A] border-[#262626] text-neutral-300'
                               }`}
                             >
                               <p className="leading-snug break-words">{match.pairB}</p>
@@ -525,15 +524,15 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
 
                           {/* Organizer Quick Controls */}
                           {isOrganizer && (
-                            <div className="mt-3 pt-2.5 border-t border-slate-800/80 space-y-2">
+                            <div className="mt-3 pt-2.5 border-t border-[#262626] space-y-2">
                               <div className="grid grid-cols-2 gap-2">
                                 <button
                                   type="button"
                                   onClick={() => handleToggleWinner(s.id, match.id, 'A')}
                                   className={`py-2 px-2 rounded-xl text-[11px] font-extrabold transition border ${
                                     match.winner === 'A'
-                                      ? 'bg-[#A3E635] text-[#070D19] border-[#A3E635]'
-                                      : 'bg-[#1E293B] text-slate-200 border-slate-700 hover:border-[#A3E635]/50'
+                                      ? 'bg-[#EF4444] text-white border-[#EF4444]'
+                                      : 'bg-[#1A1A1A] text-neutral-200 border-[#262626] hover:border-[#EF4444]/60'
                                   }`}
                                 >
                                   {match.winner === 'A' ? '✓ Punto Eq A' : 'Punto Eq A'}
@@ -543,8 +542,8 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                                   onClick={() => handleToggleWinner(s.id, match.id, 'B')}
                                   className={`py-2 px-2 rounded-xl text-[11px] font-extrabold transition border ${
                                     match.winner === 'B'
-                                      ? 'bg-[#A3E635] text-[#070D19] border-[#A3E635]'
-                                      : 'bg-[#1E293B] text-slate-200 border-slate-700 hover:border-[#A3E635]/50'
+                                      ? 'bg-[#FACC15] text-[#050505] border-[#FACC15]'
+                                      : 'bg-[#1A1A1A] text-neutral-200 border-[#262626] hover:border-[#FACC15]/60'
                                   }`}
                                 >
                                   {match.winner === 'B' ? '✓ Punto Eq B' : 'Punto Eq B'}
@@ -559,14 +558,14 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                                     handleMatchFieldChange(s.id, match.id, 'sets', e.target.value)
                                   }
                                   placeholder="Sets (ej. 6-4 / 6-3)"
-                                  className="col-span-1 bg-[#070D19] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white outline-none focus:border-[#A3E635]"
+                                  className="col-span-1 bg-[#0A0A0A] border border-[#262626] rounded-lg px-2 py-1.5 text-[11px] text-white outline-none focus:border-[#FACC15]"
                                 />
                                 <select
                                   value={match.court}
                                   onChange={(e) =>
                                     handleMatchFieldChange(s.id, match.id, 'court', e.target.value)
                                   }
-                                  className="bg-[#070D19] border border-slate-700 rounded-lg px-1.5 py-1.5 text-[11px] text-white outline-none"
+                                  className="bg-[#0A0A0A] border border-[#262626] rounded-lg px-1.5 py-1.5 text-[11px] text-white outline-none"
                                 >
                                   {COURTS.map((c) => (
                                     <option key={c} value={c}>
@@ -581,7 +580,7 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                                     handleMatchFieldChange(s.id, match.id, 'time', e.target.value)
                                   }
                                   placeholder="Hora"
-                                  className="bg-[#070D19] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white outline-none focus:border-[#A3E635]"
+                                  className="bg-[#0A0A0A] border border-[#262626] rounded-lg px-2 py-1.5 text-[11px] text-white outline-none focus:border-[#FACC15]"
                                 />
                               </div>
 
@@ -593,7 +592,7 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                                     handleMatchFieldChange(s.id, match.id, 'pairA', e.target.value)
                                   }
                                   placeholder="Pareja Eq A"
-                                  className="bg-[#070D19] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200 outline-none focus:border-[#A3E635]"
+                                  className="bg-[#0A0A0A] border border-[#262626] rounded-lg px-2 py-1.5 text-[11px] text-neutral-200 outline-none focus:border-[#EF4444]"
                                 />
                                 <input
                                   type="text"
@@ -602,7 +601,7 @@ export default function LiveTab({ teams, series, isOrganizer, onUpdateSeries }) 
                                     handleMatchFieldChange(s.id, match.id, 'pairB', e.target.value)
                                   }
                                   placeholder="Pareja Eq B"
-                                  className="bg-[#070D19] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200 outline-none focus:border-[#A3E635]"
+                                  className="bg-[#0A0A0A] border border-[#262626] rounded-lg px-2 py-1.5 text-[11px] text-neutral-200 outline-none focus:border-[#FACC15]"
                                 />
                               </div>
                             </div>

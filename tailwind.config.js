@@ -5,13 +5,15 @@ export default {
     extend: {
       colors: {
         arena: {
-          950: '#070D19',
-          900: '#0F172A',
-          800: '#1E293B',
+          950: '#050505',
+          900: '#121212',
+          800: '#1A1A1A',
         },
-        padel: {
-          lime: '#A3E635',
-          gold: '#FBBF24',
+        good: {
+          red: '#EF4444',
+          redDark: '#DC2626',
+          yellow: '#FACC15',
+          yellowDark: '#EAB308',
         },
       },
       fontFamily: {

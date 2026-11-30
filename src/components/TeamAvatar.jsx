@@ -20,14 +20,14 @@ export default function TeamAvatar({ team, size = 'md', className = '' }) {
       <img
         src={team.logoUrl}
         alt={team.name}
-        className={`${sizeClasses[size] || sizeClasses.md} object-cover border border-slate-700/80 bg-[#070D19] shrink-0 ${className}`}
+        className={`${sizeClasses[size] || sizeClasses.md} object-cover border border-[#262626] bg-[#0A0A0A] shrink-0 ${className}`}
       />
     );
   }
 
   return (
     <div
-      className={`${sizeClasses[size] || sizeClasses.md} bg-gradient-to-br from-[#1E293B] to-[#0F172A] border border-[#A3E635]/40 text-[#A3E635] font-black flex items-center justify-center shrink-0 shadow-inner ${className}`}
+      className={`${sizeClasses[size] || sizeClasses.md} bg-gradient-to-br from-[#1A1A1A] to-[#121212] border border-[#EF4444]/45 text-[#FACC15] font-black flex items-center justify-center shrink-0 shadow-inner ${className}`}
     >
       {initials || 'GS'}
     </div>

@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Calendar, ChevronDown, Trophy, ShieldCheck, Users, Clock } from 'lucide-react';
 
 const KEY_DATES = [
-  { label: 'Cierre de Listas', date: '27/12/2026', accent: 'text-[#FBBF24]' },
-  { label: 'Sorteo de Zonas', date: '03/01/2027', accent: 'text-[#A3E635]' },
+  { label: 'Cierre de Listas', date: '27/12/2026', accent: 'text-[#FACC15]' },
+  { label: 'Sorteo de Zonas', date: '03/01/2027', accent: 'text-[#EF4444]' },
   { label: 'Inicio de Copa', date: '07/01/2027', accent: 'text-white' },
 ];
 
@@ -53,16 +53,16 @@ export default function RulesTab() {
   return (
     <div className="space-y-4">
       {/* Highlighted Key Dates Card */}
-      <div className="bg-gradient-to-br from-[#0F172A] via-[#0F172A] to-[#1E293B] border border-[#FBBF24]/35 rounded-3xl p-4 shadow-xl">
+      <div className="bg-gradient-to-br from-[#121212] via-[#121212] to-[#1A1A1A] border border-[#FACC15]/40 rounded-3xl p-4 shadow-xl">
         <div className="flex items-center gap-2 mb-3">
-          <div className="p-2 rounded-xl bg-[#FBBF24]/15 text-[#FBBF24]">
+          <div className="p-2 rounded-xl bg-[#FACC15]/15 text-[#FACC15]">
             <Calendar className="w-4 h-4" />
           </div>
           <div>
             <h3 className="text-sm font-black text-white uppercase tracking-wider">
               Fechas Clave del Torneo
             </h3>
-            <p className="text-[11px] text-slate-400">Agendá los plazos oficiales</p>
+            <p className="text-[11px] text-neutral-400">Agendá los plazos oficiales</p>
           </div>
         </div>
 
@@ -70,9 +70,9 @@ export default function RulesTab() {
           {KEY_DATES.map((item) => (
             <div
               key={item.label}
-              className="bg-[#070D19]/80 border border-slate-800 rounded-2xl p-2.5 text-center"
+              className="bg-[#0A0A0A] border border-[#262626] rounded-2xl p-2.5 text-center"
             >
-              <p className="text-[10px] font-bold text-slate-400 leading-tight mb-1">
+              <p className="text-[10px] font-bold text-neutral-400 leading-tight mb-1">
                 {item.label}
               </p>
               <p className={`text-xs sm:text-sm font-black ${item.accent}`}>{item.date}</p>
@@ -89,8 +89,8 @@ export default function RulesTab() {
           return (
             <div
               key={section.id}
-              className={`bg-[#0F172A] border rounded-2xl overflow-hidden transition ${
-                isOpen ? 'border-[#A3E635]/40' : 'border-slate-800/90'
+              className={`bg-[#121212] border rounded-2xl overflow-hidden transition ${
+                isOpen ? 'border-[#EF4444]/50' : 'border-[#262626]'
               }`}
             >
               <button
@@ -102,8 +102,8 @@ export default function RulesTab() {
                   <div
                     className={`p-2 rounded-xl ${
                       isOpen
-                        ? 'bg-[#A3E635]/15 text-[#A3E635]'
-                        : 'bg-[#1E293B] text-slate-400'
+                        ? 'bg-[#EF4444]/15 text-[#EF4444]'
+                        : 'bg-[#1A1A1A] text-neutral-400'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -111,16 +111,16 @@ export default function RulesTab() {
                   <span className="text-sm font-extrabold text-white">{section.title}</span>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 text-[#A3E635]' : ''
+                  className={`w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 ${
+                    isOpen ? 'rotate-180 text-[#FACC15]' : ''
                   }`}
                 />
               </button>
 
               {isOpen && (
-                <div className="px-4 pb-4 pt-1 border-t border-slate-800/60 space-y-2.5">
+                <div className="px-4 pb-4 pt-1 border-t border-[#262626] space-y-2.5">
                   {section.paragraphs.map((p, idx) => (
-                    <p key={idx} className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <p key={idx} className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
                       {p}
                     </p>
                   ))}
