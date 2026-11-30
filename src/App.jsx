@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Radio, Users, BookOpen, Coffee, Lock, Unlock, Trophy } from 'lucide-react';
+import { Radio, Users, BookOpen, Lock, Unlock, Trophy } from 'lucide-react';
 import LiveTab from './components/LiveTab';
 import TeamsTab from './components/TeamsTab';
 import RulesTab from './components/RulesTab';
-import CantinaTab from './components/CantinaTab';
+// import CantinaTab from './components/CantinaTab';
 import OrganizerPinModal from './components/OrganizerPinModal';
 import { INITIAL_TOURNAMENT_DATA } from './data/initialData';
 import { subscribeTournament, saveTournamentData } from './services/tournamentService';
@@ -13,7 +13,7 @@ const TABS = [
   { id: 'live', label: 'En Vivo', icon: Radio },
   { id: 'teams', label: 'Equipos', icon: Users },
   { id: 'rules', label: 'Reglamento', icon: BookOpen },
-  { id: 'cantina', label: 'Cantina', icon: Coffee },
+  // { id: 'cantina', label: 'Cantina', icon: Coffee },
 ];
 
 export default function App() {
@@ -135,14 +135,14 @@ export default function App() {
               />
             )}
             {activeTab === 'rules' && <RulesTab />}
-            {activeTab === 'cantina' && <CantinaTab />}
+            {/* activeTab === 'cantina' && <CantinaTab /> */}
           </>
         )}
       </main>
 
       {/* Bottom Fixed Navigation */}
       <nav className="fixed bottom-0 inset-x-0 z-40 bg-[#0F172A]/95 backdrop-blur-lg border-t border-slate-800/90 pb-[env(safe-area-inset-bottom)]">
-        <div className="max-w-2xl mx-auto grid grid-cols-4 h-16">
+        <div className="max-w-2xl mx-auto grid grid-cols-3 h-16">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;

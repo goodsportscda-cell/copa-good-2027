@@ -188,15 +188,19 @@ export default function OrganizerPinModal({
             <button
               type="button"
               onClick={async () => {
-                if (window.confirm('¿Restablecer los datos de ejemplo iniciales? Esto sobrescribirá los datos actuales.')) {
+                if (
+                  window.confirm(
+                    '¿Seguro que querés limpiar y vaciar todos los datos en Firestore? Se borrarán los resultados, nombres, logos y fotos cargados.'
+                  )
+                ) {
                   await onResetSampleData();
-                  setStatusMsg('Datos iniciales restablecidos.');
+                  setStatusMsg('Base de datos limpiada y reiniciada en Firestore.');
                 }
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-slate-800/60 hover:bg-slate-800 text-slate-300 text-xs font-semibold border border-slate-700/60 transition"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30 transition"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Restablecer Datos de Ejemplo
+              Limpiar / Vaciar Datos en Firestore
             </button>
 
             <button
