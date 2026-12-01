@@ -12,15 +12,29 @@ export const CATEGORIES = [
   'Suma 7 Caballeros',
 ];
 
-export const ZONES = ['Zona A', 'Zona B', 'Zona C'];
+export const ZONES = ['Zona A', 'Zona B', 'Zona C', 'Zona D'];
 
-export const COURTS = ['Cancha 1', 'Cancha 2', 'Cancha 3'];
+export const COURTS = [
+  'Cancha 1',
+  'Cancha 2',
+  'Cancha 3',
+  'Cancha 4',
+  'Cancha 5',
+  'Cancha 6',
+];
 
-export const FECHAS = ['Fecha 1', 'Fecha 2', 'Fecha 3', 'Semifinales', 'Final'];
+export const FECHAS = [
+  'Fecha 1',
+  'Fecha 2',
+  'Fecha 3',
+  '4tos de Final',
+  'Semifinales',
+  'Final',
+];
 
 export const INITIAL_TEAMS = Array.from({ length: 12 }, (_, idx) => {
   const num = idx + 1;
-  const zoneIndex = Math.floor(idx / 4);
+  const zoneIndex = Math.floor(idx / 3);
   return {
     id: `eq-${num}`,
     name: `Equipo ${num}`,
@@ -69,7 +83,8 @@ export const INITIAL_SERIES = [
     fecha: 'Fecha 1',
     zone: 'Zona A',
     isPlayoff: false,
-    dayLabel: 'A confirmar',
+    dateLabel: 'Jueves 07/01/2027',
+    dayLabel: '18:30 hs',
     teamAId: 'eq-1',
     teamBId: 'eq-2',
     matches: createMatchesForSeries(INITIAL_TEAMS[0], INITIAL_TEAMS[1]),
@@ -79,20 +94,33 @@ export const INITIAL_SERIES = [
     fecha: 'Fecha 1',
     zone: 'Zona B',
     isPlayoff: false,
-    dayLabel: 'A confirmar',
-    teamAId: 'eq-5',
-    teamBId: 'eq-6',
-    matches: createMatchesForSeries(INITIAL_TEAMS[4], INITIAL_TEAMS[5]),
+    dateLabel: 'Viernes 08/01/2027',
+    dayLabel: '18:30 hs',
+    teamAId: 'eq-4',
+    teamBId: 'eq-5',
+    matches: createMatchesForSeries(INITIAL_TEAMS[3], INITIAL_TEAMS[4]),
   },
   {
     id: 'ser-3',
     fecha: 'Fecha 1',
     zone: 'Zona C',
     isPlayoff: false,
-    dayLabel: 'A confirmar',
-    teamAId: 'eq-9',
-    teamBId: 'eq-10',
-    matches: createMatchesForSeries(INITIAL_TEAMS[8], INITIAL_TEAMS[9]),
+    dateLabel: 'Sábado 09/01/2027',
+    dayLabel: '18:30 hs',
+    teamAId: 'eq-7',
+    teamBId: 'eq-8',
+    matches: createMatchesForSeries(INITIAL_TEAMS[6], INITIAL_TEAMS[7]),
+  },
+  {
+    id: 'ser-4',
+    fecha: 'Fecha 1',
+    zone: 'Zona D',
+    isPlayoff: false,
+    dateLabel: 'Domingo 10/01/2027',
+    dayLabel: '18:30 hs',
+    teamAId: 'eq-10',
+    teamBId: 'eq-11',
+    matches: createMatchesForSeries(INITIAL_TEAMS[9], INITIAL_TEAMS[10]),
   },
 ];
 

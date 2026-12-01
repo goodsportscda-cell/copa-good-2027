@@ -87,7 +87,10 @@ export function computeZoneStandings(teams, seriesList) {
       return a.team.name.localeCompare(b.team.name);
     });
 
-    standingsByZone[zone] = rows;
+    standingsByZone[zone] = rows.map((row, index) => ({
+      ...row,
+      qualifies: index < 2,
+    }));
   }
 
   return standingsByZone;
