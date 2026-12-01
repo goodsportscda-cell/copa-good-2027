@@ -1,15 +1,15 @@
 export const ORGANIZER_PIN = '2027';
 
 export const CATEGORIES = [
-  '5ta Caballeros',
-  '6ta Caballeros',
-  '7ma Caballeros',
-  '8va Caballeros',
-  '6ta Damas',
-  '7ma Damas',
   '8va Damas',
-  'Mixto A',
-  'Mixto B',
+  '7ma Damas',
+  '6ta Damas',
+  'Suma 9 Damas',
+  '8va Caballeros',
+  '7ma Caballeros',
+  '6ta Caballeros',
+  '5ta Caballeros',
+  'Suma 7 Caballeros',
 ];
 
 export const ZONES = ['Zona A', 'Zona B', 'Zona C'];

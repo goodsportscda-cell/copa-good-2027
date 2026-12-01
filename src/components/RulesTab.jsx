@@ -14,7 +14,7 @@ const RULES_SECTIONS = [
     icon: Trophy,
     paragraphs: [
       'La 2da Copa Good de Verano 2027 contará con un cupo máximo de 12 equipos, divididos en zonas para la fase inicial y posterior etapa eliminatoria de Playoffs.',
-      'Cada cruce entre dos equipos se disputa al mejor de 9 categorías oficiales: 5ta Caballeros, 6ta Caballeros, 7ma Caballeros, 8va Caballeros, 6ta Damas, 7ma Damas, 8va Damas, Mixto A y Mixto B.',
+      'Cada cruce entre dos equipos se disputa al mejor de 9 categorías oficiales: 8va Damas, 7ma Damas, 6ta Damas, Suma 9 Damas, 8va Caballeros, 7ma Caballeros, 6ta Caballeros, 5ta Caballeros y Suma 7 Caballeros.',
     ],
   },
   {
